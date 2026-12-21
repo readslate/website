@@ -1,0 +1,270 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import AppIcon from "../assets/app-icon.svg";
+import readerScreenshot from "../assets/slate-reader.png";
+
+const title = "Slate — Your reading space, on your terms.";
+const description =
+  "Slate is a local-first reading space for the things you find across the internet. Save articles, organize your reading, and come back to what matters — without handing your library over to another cloud service.";
+const githubUrl = "https://github.com/readslate/slate";
+
+const principles = [
+  {
+    icon: "laptop",
+    title: "Local-first.",
+    description: "Your library lives on your device, not behind an account.",
+  },
+  {
+    icon: "bookmark",
+    title: "Free to save.",
+    description: "Saving and reading content locally will always be free.",
+  },
+  {
+    icon: "book",
+    title: "Made for reading.",
+    description: "A focused space to revisit the things worth your attention.",
+  },
+  {
+    icon: "code",
+    title: "Open source.",
+    description: "Built in the open, with room for the community to contribute.",
+  },
+] as const;
+---
+
+<Base title={title} description={description}>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
+  >
+    Skip to content
+  </a>
+
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6 sm:px-8 lg:h-[4.5rem]">
+      <a href="/" class="inline-flex rounded-md" aria-label="Slate — home">
+        <picture>
+          <source srcset="/slate-logo-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/slate-logo.svg" alt="Slate" width="500" height="150" class="h-7 w-auto lg:h-8" />
+        </picture>
+      </a>
+
+      <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
+        <a
+          href="#idea"
+          class="hidden rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink sm:inline-flex"
+        >
+          The idea
+        </a>
+        <a
+          href="#principles"
+          class="hidden rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink sm:inline-flex"
+        >
+          Principles
+        </a>
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-ink/25 hover:bg-paper"
+        >
+          <Icon name="github" class="size-4" />
+          GitHub
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="hero-heading">
+      <div class="mx-auto w-full max-w-6xl px-6 pb-16 pt-16 sm:px-8 sm:pt-20 lg:pb-24 lg:pt-24">
+        <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h1
+            id="hero-heading"
+            class="font-serif text-[2.5rem] font-semibold leading-[1.07] tracking-[-0.02em] text-ink text-balance sm:text-6xl lg:text-[4.5rem]"
+          >
+            Your reading space, on your terms.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg font-medium leading-relaxed tracking-[-0.01em] text-ink/85 text-pretty sm:text-xl">
+            Save what matters. Read without distractions. Keep it yours.
+          </p>
+
+          <p class="mt-4 max-w-2xl text-[15px] leading-7 text-muted text-pretty sm:text-base">
+            Slate is a local-first reading space for the things you find across the internet. Save articles,
+            organize your reading, and come back to what matters — without handing your library over to
+            another cloud service.
+          </p>
+
+          <div class="mt-9 flex flex-col items-center gap-4">
+            <p
+              class="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-3 pr-3.5 text-[13px] font-medium tracking-[-0.005em] text-ink"
+            >
+              <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+              Coming soon · v0.1.0
+            </p>
+
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full sm:w-auto"
+            >
+              <Icon name="github" class="size-[1.125rem]" />
+              Follow the project on GitHub
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+
+          <p class="mt-6 text-[13px] font-medium tracking-[0.01em] text-muted">
+            Free · Open source · Local-first
+          </p>
+        </div>
+
+        <figure class="mx-auto mt-14 max-w-[1120px] sm:mt-16 lg:mt-20">
+          <div class="shot-frame overflow-hidden rounded-[14px] border border-ink/10 bg-surface p-1.5 sm:rounded-[18px] sm:p-2">
+            <Image
+              src={readerScreenshot}
+              alt="Slate's reader view showing an article, with a table of contents on the left and saved highlights on the right."
+              widths={[640, 960, 1280, 1560]}
+              sizes="(min-width: 1184px) 1088px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+              loading="eager"
+              fetchpriority="high"
+              class="block h-auto w-full rounded-[9px] sm:rounded-[11px]"
+            />
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="idea" aria-labelledby="idea-heading">
+      <div class="mx-auto w-full max-w-3xl px-6 py-20 text-center sm:px-8 sm:py-28">
+        <p class="eyebrow">The idea</p>
+        <h2
+          id="idea-heading"
+          class="mt-5 font-serif text-[2.125rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink text-balance sm:text-5xl"
+        >
+          The internet is full of things worth reading.
+        </h2>
+
+        <div class="mt-8 space-y-1.5 font-serif text-lg leading-[1.65] text-muted text-pretty sm:text-[1.3125rem]">
+          <p>Articles you bookmark and never revisit.</p>
+          <p>Ideas you want to keep.</p>
+          <p>Pages that disappear into a dozen open tabs.</p>
+        </div>
+
+        <p class="mt-8 font-serif text-[1.375rem] font-medium leading-[1.55] text-ink text-balance sm:text-[1.75rem]">
+          Slate gives all of that <mark class="mark">a place to live</mark>.
+        </p>
+
+        <p class="mt-4 font-serif text-lg leading-[1.65] text-ink/80 text-pretty sm:text-xl">
+          Save content, build your own library, and read at your own pace.
+        </p>
+      </div>
+    </section>
+
+    <section id="principles" class="border-y border-line bg-surface" aria-labelledby="principles-heading">
+      <div class="mx-auto grid w-full max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-28 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <p class="eyebrow">Principles</p>
+          <h2
+            id="principles-heading"
+            class="mt-5 font-serif text-[2.125rem] font-semibold leading-[1.1] tracking-[-0.02em] text-ink text-balance sm:text-5xl"
+          >
+            Your library. Your device. Your rules.
+          </h2>
+          <p class="mt-6 max-w-md font-serif text-xl leading-[1.6] text-muted text-pretty">
+            Slate is built around a simple idea: your reading library should belong to you.
+          </p>
+        </div>
+
+        <ul role="list" class="divide-y divide-line border-y border-line lg:col-span-7">
+          {
+            principles.map((principle) => (
+              <li class="flex gap-5 py-6 lg:py-7">
+                <span
+                  class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-accent-soft text-accent"
+                  aria-hidden="true"
+                >
+                  <Icon name={principle.icon} class="size-5" />
+                </span>
+                <div>
+                  <h3 class="font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-ink">
+                    {principle.title}
+                  </h3>
+                  <p class="mt-1.5 text-[15px] leading-6 text-muted">{principle.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bg-band text-band-fg" aria-labelledby="statement-heading">
+      <div class="mx-auto w-full max-w-3xl px-6 py-20 text-center sm:px-8 sm:py-28">
+        <h2
+          id="statement-heading"
+          class="font-serif text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-balance sm:text-5xl"
+        >
+          Save freely. Read freely. Keep your library <mark class="mark">yours</mark>.
+        </h2>
+        <p class="mx-auto mt-8 max-w-xl font-serif text-lg leading-[1.6] text-balance sm:text-xl">
+          We believe basic ownership of your own reading library shouldn’t require a subscription.
+        </p>
+        <p class="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-band-muted text-pretty sm:text-base">
+          Optional services may come later, but your local library will always remain yours.
+        </p>
+      </div>
+    </section>
+
+    <section id="follow" aria-labelledby="closing-heading">
+      <div class="mx-auto flex w-full max-w-3xl flex-col items-center px-6 py-20 text-center sm:px-8 sm:py-28">
+        <AppIcon class="size-16" aria-hidden="true" />
+
+        <h2
+          id="closing-heading"
+          class="mt-8 font-serif text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink text-balance sm:text-5xl"
+        >
+          Something worth reading is on its way.
+        </h2>
+        <p class="mt-6 max-w-xl font-serif text-lg leading-[1.65] text-ink/85 text-pretty sm:text-xl">
+          Slate is currently in development. We’re working towards the first release, v0.1.0.
+        </p>
+        <p class="mt-3 max-w-xl text-[15px] leading-7 text-muted text-pretty sm:text-base">
+          Want to follow along, explore the code, or help us build it?
+        </p>
+
+        <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="btn-primary mt-9 w-full sm:w-auto">
+          <Icon name="github" class="size-[1.125rem]" />
+          Explore Read Slate on GitHub
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div
+      class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted sm:flex-row sm:px-8"
+    >
+      <p class="flex items-center gap-2.5">
+        <AppIcon class="size-5" aria-hidden="true" />
+        Slate is built by Read Slate.
+      </p>
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-ink"
+      >
+        <Icon name="github" class="size-4" />
+        GitHub
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </footer>
+</Base>

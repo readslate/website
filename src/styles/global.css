@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Literata — the default reading font in the Slate app. */
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/literata/literata-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/literata/literata-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Inter — the Slate app's interface font. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter/inter-v20-latin-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter/inter-v20-latin-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter/inter-v20-latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/*
+ * Palette: paper tones and highlights from the landing mockup, with
+ * UI colors borrowed from Slate's own light and dark themes.
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #f4f2ed;
+  --surface: #fcfcfb;
+  --ink: #25272c;
+  --muted: #5d636d;
+  --line: #e3dfd6;
+  --accent: #365e93;
+  --accent-soft: #dce7f7;
+  --highlight: #ffe3a0;
+  --selection: #b5d6ff;
+  --focus: #365e93;
+
+  --btn-bg: #25272c;
+  --btn-bg-hover: #34373d;
+  --btn-fg: #fcfcfb;
+
+  --band-bg: #25272c;
+  --band-fg: #f6f3ec;
+  --band-muted: #b9bdc5;
+  --band-mark: #ffe3a0;
+  --band-mark-fg: #25272c;
+
+  --shadow-frame:
+    0 1px 2px rgb(37 39 44 / 0.05),
+    0 6px 16px -8px rgb(37 39 44 / 0.12),
+    0 24px 48px -28px rgb(37 39 44 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --paper: #1c1d20;
+    --surface: #24262a;
+    --ink: #e5e6e9;
+    --muted: #aeb3bc;
+    --line: #34363b;
+    --accent: #a8c6ef;
+    --accent-soft: #323f53;
+    --highlight: #675018;
+    --selection: #345e94;
+    --focus: #a8c6ef;
+
+    --btn-bg: #e5e6e9;
+    --btn-bg-hover: #f5f5f3;
+    --btn-fg: #1c1d20;
+
+    --band-bg: #24262a;
+    --band-fg: #f0f0ed;
+    --band-muted: #aeb3bc;
+    --band-mark-fg: #25272c;
+
+    --shadow-frame:
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 6px 16px -8px rgb(0 0 0 / 0.35),
+      0 24px 48px -28px rgb(0 0 0 / 0.7);
+  }
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata", Georgia, "Times New Roman", serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-band: var(--band-bg);
+  --color-band-fg: var(--band-fg);
+  --color-band-muted: var(--band-muted);
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    /* Matches the sticky header height so anchor targets clear it. */
+    scroll-padding-top: 4rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 3rem;
+    padding-inline: 1.25rem;
+    border-radius: 0.625rem;
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    transition: background-color 150ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--btn-bg-hover);
+  }
+
+  /* Inline highlight, echoing the reader's <mark> styling. */
+  .mark {
+    background-color: var(--highlight);
+    color: inherit;
+    padding: 0.02em 0.14em;
+    margin-inline: -0.02em;
+    border-radius: 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* The band is always dark-ish, so it keeps the warm highlight. */
+  .band .mark {
+    background-color: var(--band-mark);
+    color: var(--band-mark-fg);
+  }
+
+  .shot-frame {
+    box-shadow: var(--shadow-frame);
+  }
+}
