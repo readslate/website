@@ -1,9 +1,19 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import AppIcon from "../assets/app-icon.svg";
 import readerScreenshot from "../assets/slate-reader.png";
+import readerScreenshotDark from "../assets/slate-reader-dark.png";
+
+const screenshotWidths = [640, 960, 1280, 1560];
+const screenshotSizes =
+  "(min-width: 1184px) 1088px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)";
+const darkScreenshot = await getImage({
+  src: readerScreenshotDark,
+  widths: screenshotWidths,
+  format: "webp",
+});
 
 const title = "Slate — Your reading space, on your terms.";
 const description =
@@ -126,15 +136,23 @@ const principles = [
 
         <figure class="mx-auto mt-14 max-w-[1120px] sm:mt-16 lg:mt-20">
           <div class="shot-frame overflow-hidden rounded-[14px] border border-ink/10 bg-surface p-1.5 sm:rounded-[18px] sm:p-2">
-            <Image
-              src={readerScreenshot}
-              alt="Slate's reader view showing an article, with a table of contents on the left and saved highlights on the right."
-              widths={[640, 960, 1280, 1560]}
-              sizes="(min-width: 1184px) 1088px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
-              loading="eager"
-              fetchpriority="high"
-              class="block h-auto w-full rounded-[9px] sm:rounded-[11px]"
-            />
+            <picture class="block">
+              <source
+                media="(prefers-color-scheme: dark)"
+                srcset={darkScreenshot.srcSet.attribute}
+                sizes={screenshotSizes}
+                type="image/webp"
+              />
+              <Image
+                src={readerScreenshot}
+                alt="Slate's reader view showing an article, with a table of contents on the left and saved highlights on the right."
+                widths={screenshotWidths}
+                sizes={screenshotSizes}
+                loading="eager"
+                fetchpriority="high"
+                class="block h-auto w-full rounded-[9px] sm:rounded-[11px]"
+              />
+            </picture>
           </div>
         </figure>
       </div>

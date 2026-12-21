@@ -31,7 +31,7 @@ pnpm check    # Astro + TypeScript diagnostics
 
 ## Notes
 
-- `src/assets/slate-reader.png` is a screenshot captured from the Slate desktop app.
+- `src/assets/slate-reader.png` (light) and `src/assets/slate-reader-dark.png` (dark) are screenshots captured from the Slate desktop app; the hero uses `<picture>` + `prefers-color-scheme` to show the matching theme.
 - Dark mode follows `prefers-color-scheme`; the page ships no client-side JavaScript.
 - Color tokens mirror Slate's own light and dark themes. Literata (reading) and Inter (UI) are self-hosted; licenses live in `public/fonts/licenses/`.
 - All project links point to https://github.com/readslate/slate.
